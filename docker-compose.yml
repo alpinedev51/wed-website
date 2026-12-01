@@ -16,7 +16,7 @@ x-logging: &logging
 
 services:
   cloudflared:
-    image: cloudflare/cloudflared:2026.10.6
+    image: cloudflare/cloudflared:2026.11.2
     container_name: wedding_tunnel
     restart: unless-stopped
     command: tunnel --no-autoupdate run
@@ -26,7 +26,7 @@ services:
     logging: *logging
 
   traefik:
-    image: traefik:v3.7.16
+    image: traefik:v3.8.0
     container_name: wedding_proxy
     restart: unless-stopped
     command:
@@ -76,7 +76,7 @@ services:
   # (CONTAINERS=1, the rest are this image's defaults); every write (POST)
   # is refused.
   socket-proxy:
-    image: linuxserver/socket-proxy:3.4.7
+    image: linuxserver/socket-proxy:3.4.8
     container_name: wedding_socket_proxy
     restart: unless-stopped
     environment:
@@ -90,7 +90,7 @@ services:
     logging: *logging
 
   db:
-    image: postgres:18.6
+    image: postgres:18.7
     container_name: wedding_db
     restart: always
     environment:
@@ -112,7 +112,7 @@ services:
     logging: *logging
 
   redis:
-    image: redis:8.10.2
+    image: redis:8.12.0
     container_name: wedding_redis
     restart: always
     volumes:
